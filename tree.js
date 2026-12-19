@@ -23,9 +23,9 @@ class Tree {
             }
         }
 
+        const mid = (0 + array.length-1)/2;
 
-
-
+        console.log(array[mid]);
 
 
 
