@@ -43,6 +43,10 @@ class Tree {
     includes(value, root = this.root) {
         let found = false;
 
+        if(root === null) {
+            return found;
+        }
+
         if(root.data === value) {
             return true
         } else if(root.left !== null || root.right !== null) {
@@ -52,8 +56,38 @@ class Tree {
         return found;
     }
 
+    insert(value, root = this.root) {
+        
+        if(root === null) {
+            return new Node(value);
+        }
+
+        if(value === root.data) {
+            return root;
+        }
+
+        if(value < root.data) {
+            root.left = this.insert(value, root.left);
+        } else {
+            root.right = this.insert(value, root.right);
+        } 
+
+        return root;
+    }
 }
 
-const myTree = new Tree([2, 3, 7, 4, 5, 6, 1]);
+const prettyPrint = (node, prefix = '', isLeft = true) => {
+  if (node === null || node === undefined) {
+    return;
+  }
 
-console.log(myTree.includes(8));
+  prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
+  console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`);
+  prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
+}
+
+const myTree = new Tree([1, 2, 3, 7, 8, 9, 12, 14, 20]);
+
+myTree.insert(4);
+
+prettyPrint(myTree.root);
