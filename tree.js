@@ -1,12 +1,13 @@
+import { Node } from "./node.js";
 class Tree {
-    constructor(root) {
-        this.root = root;
+    constructor(array = []) {
+        const sortedArray = this.sortArray(array);
+        this.root = this.buildTree(sortedArray, 0, (array.length-1));
     };
 
-    buildTree(array) {
-
+    sortArray(array) { //Sort the array and removes duplicates
         for(let i = 0; i < array.length; i++) {
-            for (let z = 0; z < array.length; z++) { //Sort the array
+            for (let z = 0; z < array.length; z++) {
 
                 if (array[z] > array[i]) {
                     let temp = array[z];
@@ -17,24 +18,34 @@ class Tree {
             }
         }
   
-        for (let i = 0; i < array.length; i++) { //removes duplicates
+        for (let i = 0; i < array.length; i++) { 
             if (array[i] === array[i+1]) {
                 array.splice(i, 1)
             }
         }
 
-        const mid = (0 + array.length-1)/2;
+        return array;
+    }
 
-        console.log(array[mid]);
+    buildTree(array, start, end) {
+        
+        if(start>end) {
+            return null;
+        }
+
+        const midIndex = Math.floor((start + end)/2);
 
 
 
+        const midValue = array[midIndex];
 
+                console.log(midValue);
 
-        //return the root node(middle node)
+        const rootNode = new Node(midValue, this.buildTree(array, start, midIndex-1), this.buildTree(array, midIndex+1, end));
+
+        return rootNode; //return the root node(middle node)
     };
+
 }
 
-const myTree = new Tree();
-
-myTree.buildTree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+const myTree = new Tree([2, 3, 7, 4, 5, 6, 1]);
