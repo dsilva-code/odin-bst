@@ -34,18 +34,26 @@ class Tree {
         }
 
         const midIndex = Math.floor((start + end)/2);
-
-
-
         const midValue = array[midIndex];
-
-                console.log(midValue);
-
-        const rootNode = new Node(midValue, this.buildTree(array, start, midIndex-1), this.buildTree(array, midIndex+1, end));
+        const rootNode = new Node(midValue, this.buildTree(array, start, midIndex-1), this.buildTree(array, midIndex+1, end)); //Recursively builds the left and right branches
 
         return rootNode; //return the root node(middle node)
     };
+    
+    includes(value, root = this.root) {
+        let found = false;
+
+        if(root.data === value) {
+            return true
+        } else if(root.left !== null || root.right !== null) {
+            found = (this.includes(value, root.left)) || (this.includes(value, root.right));
+        }
+
+        return found;
+    }
 
 }
 
 const myTree = new Tree([2, 3, 7, 4, 5, 6, 1]);
+
+console.log(myTree.includes(8));
