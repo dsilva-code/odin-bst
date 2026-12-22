@@ -2,7 +2,7 @@ import { Node } from "./node.js";
 class Tree {
     constructor(array = []) {
         const sortedArray = this.sortArray(array);
-        this.root = this.buildTree(sortedArray, 0, (array.length-1));
+        this.root = this.buildTree(sortedArray, 0, (sortedArray.length-1));
     };
 
     sortArray(array) { //Sort the array and removes duplicates
@@ -296,7 +296,7 @@ class Tree {
         }
 
         let heightDifference = leftHeight - rightHeight;
-               console.log(heightDifference);
+
         if(heightDifference < -1 || heightDifference > 1) {
             return false;
         } else {
@@ -306,7 +306,13 @@ class Tree {
     }
 
     rebalance() {
+        const newTree = [];
 
+        this.inOrderForEach((value) => newTree.push(value));
+        
+        const sortedArray = this.sortArray(newTree);
+        
+        this.root = this.buildTree(sortedArray, 0, (sortedArray.length-1));
     }
 }
 
@@ -321,5 +327,3 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 }
 
 const myTree = new Tree([1, 2, 3, 8, 9, 12, 14, 20]);
-
-myTree.isBalanced();
