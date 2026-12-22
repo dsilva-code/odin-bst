@@ -258,6 +258,56 @@ class Tree {
             }
         }
     }
+
+    isBalanced(root = this.root) {
+        if(root === null) {
+            return undefined;
+        }
+
+        let leftHeight;
+        let rightHeight
+
+        if(root.left !== null) {
+
+            leftHeight = this.height(root.left.data, root.left);
+
+            let isBalanced = this.isBalanced(root.left);
+
+            if(isBalanced === false) {
+                return isBalanced;
+            }
+
+        } else {
+            leftHeight = 0;
+        }
+
+        if(root.right !== null) {
+
+            rightHeight = this.height(root.right.data, root.right);
+
+            let isBalanced = this.isBalanced(root.right);
+
+            if(isBalanced === false) {
+                return isBalanced;
+            } 
+
+        } else {
+            rightHeight = 0;
+        }
+
+        let heightDifference = leftHeight - rightHeight;
+               console.log(heightDifference);
+        if(heightDifference < -1 || heightDifference > 1) {
+            return false;
+        } else {
+            return true;
+        }
+
+    }
+
+    rebalance() {
+
+    }
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
@@ -270,8 +320,6 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
   prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
 }
 
-const myTree = new Tree([1, 2, 3, 7, 8, 9, 12, 14, 20]);
+const myTree = new Tree([1, 2, 3, 8, 9, 12, 14, 20]);
 
-
-
-console.log(myTree.height(21));
+myTree.isBalanced();
