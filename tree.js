@@ -74,6 +74,40 @@ class Tree {
 
         return root;
     }
+
+    deleteItem(value, root = this.root) {
+
+        if (root === null) {
+            return false;
+        }
+
+        if (root.data > value) {
+            root.left = this.deleteItem(value, root.left)
+        } else if (root.data < value) {
+            root.right = this.deleteItem(value, root.right);
+        } else {
+            
+            if(root.left === null) {
+                return root.right;
+            } 
+            if(root.right === null) {
+                return root.left;
+            }
+
+            console.log(root);
+            let replacement = root.right;
+
+            while(replacement.left !== null) {
+                replacement = replacement.left;
+            }
+
+            root.data = replacement.data;
+            root.right = this.deleteItem(replacement.data, root.right) //Delete the old Node
+            return root;
+        }
+
+        
+    }
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
@@ -88,6 +122,6 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 
 const myTree = new Tree([1, 2, 3, 7, 8, 9, 12, 14, 20]);
 
-myTree.insert(4);
-
+prettyPrint(myTree.root);
+myTree.deleteItem(2);
 prettyPrint(myTree.root);
