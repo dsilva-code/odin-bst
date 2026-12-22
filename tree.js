@@ -105,9 +105,41 @@ class Tree {
             root.right = this.deleteItem(replacement.data, root.right) //Delete the old Node
             return root;
         }
-
-        
     }
+
+    levelOrderForEach(callback, root = this.root) {
+        if (callback === undefined) {
+            throw new Error ("No callback function provided")
+        }
+
+        if (root === null) {
+            return;
+        }
+        
+        const myArray = [root];
+
+        while (myArray.length > 0) {
+
+            const curNode = myArray.shift();
+
+            if(curNode) {
+
+                callback(curNode.data);
+
+                if(curNode.left !== null) {
+                    myArray.push(curNode.left);
+                }
+
+                if(curNode.right !== null) {
+                    myArray.push(curNode.right);
+                }
+            
+            }
+
+        }
+
+    }
+
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
@@ -122,6 +154,6 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 
 const myTree = new Tree([1, 2, 3, 7, 8, 9, 12, 14, 20]);
 
-prettyPrint(myTree.root);
-myTree.deleteItem(2);
-prettyPrint(myTree.root);
+prettyPrint(myTree.root)
+
+myTree.levelOrderForEach((value) => console.log(value))
