@@ -172,8 +172,6 @@ class Tree {
             return;
         }
 
-        
-
         if (root.left !== null) {
             this.inOrderForEach(callback, root.left);
         } 
@@ -202,9 +200,38 @@ class Tree {
 
         callback(root.data);
 
+    }
+
+    height(value) {
 
     }
 
+    depth(value, root = this.root, depthValue = 0) {
+
+        if(root === null) {
+            return undefined
+        }
+
+        if (root.data === value) {
+            return depthValue;
+        } 
+
+        if (root.left !== null) {
+            let possible = this.depth(value, root.left, depthValue+1);
+            
+            if(possible !== undefined) {
+                return possible;
+            }
+        }
+
+        if(root.right !== null) {
+            let possible = this.depth(value, root.right, depthValue+1);
+
+            if(possible !== undefined) {
+                return possible;
+            }
+        }
+    }
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
@@ -221,4 +248,4 @@ const myTree = new Tree([1, 2, 3, 7, 8, 9, 12, 14, 20]);
 
 
 
-myTree.postOrderForEach((value) => console.log(value));
+console.log(myTree.depth(7));
