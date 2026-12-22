@@ -202,13 +202,39 @@ class Tree {
 
     }
 
-    height(value) {
+    height(value, root = this.root) {
+        let height = { value: -1};
 
+        this.heightRec(value, root, height);
+
+        if(height.value === -1) {
+            return undefined;
+        }
+
+        return height.value;
+    }
+
+    heightRec(value, root, height) {
+        if(!root) {
+            return -1;
+        }
+
+        
+        let leftHeight = this.heightRec(value, root.left, height);
+        let rightHeight = this.heightRec(value, root.right, height);
+
+        let ans = Math.max(leftHeight, rightHeight) + 1;
+        
+        if(root.data === value) {
+            height.value = ans;
+        }
+
+        return ans;
     }
 
     depth(value, root = this.root, depthValue = 0) {
 
-        if(root === null) {
+        if(!root) {
             return undefined
         }
 
@@ -248,4 +274,4 @@ const myTree = new Tree([1, 2, 3, 7, 8, 9, 12, 14, 20]);
 
 
 
-console.log(myTree.depth(7));
+console.log(myTree.height(21));
