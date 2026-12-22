@@ -140,6 +140,71 @@ class Tree {
 
     }
 
+    preOrderForEach(callback, root = this.root) {
+
+        if (callback === undefined) {
+            throw new Error ("No callback function provided")
+        }
+
+        if(root === null) {
+            return;
+        }
+
+        callback(root.data);
+
+        if (root.left !== null) {
+            this.preOrderForEach(callback, root.left);
+        } 
+
+        if (root.right !== null) {
+            this.preOrderForEach(callback, root.right);
+        }
+
+    }
+
+    inOrderForEach(callback, root = this.root) {
+
+       if (callback === undefined) {
+            throw new Error ("No callback function provided")
+        }
+
+        if(root === null) {
+            return;
+        }
+
+        
+
+        if (root.left !== null) {
+            this.inOrderForEach(callback, root.left);
+        } 
+
+        callback(root.data);
+
+        if (root.right !== null) {
+            this.inOrderForEach(callback, root.right);
+        }
+
+    }
+
+    postOrderForEach(callback, root = this.root) {
+
+       if (callback === undefined) {
+            throw new Error ("No callback function provided")
+        }
+
+        if (root.left !== null) {
+            this.postOrderForEach(callback, root.left);
+        } 
+
+        if (root.right !== null) {
+            this.postOrderForEach(callback, root.right);
+        }
+
+        callback(root.data);
+
+
+    }
+
 }
 
 const prettyPrint = (node, prefix = '', isLeft = true) => {
@@ -154,6 +219,6 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 
 const myTree = new Tree([1, 2, 3, 7, 8, 9, 12, 14, 20]);
 
-prettyPrint(myTree.root)
 
-myTree.levelOrderForEach((value) => console.log(value))
+
+myTree.postOrderForEach((value) => console.log(value));
